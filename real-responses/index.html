@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Responses Bot</title>
+<meta name="description" content="A chatbot that only answers with real things people said about data centers at local government meetings.">
+<style>
+  :root {
+    --bg: #faf9f6; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e2dc;
+    --you: #1f4e79; --you-ink: #ffffff; --accent: #b4532a; --quote: #f3f1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --panel: #1f1f1c; --ink: #ecebe6; --muted: #a09e97; --line: #34332f;
+      --you: #3a6ea5; --you-ink: #ffffff; --accent: #e08a5f; --quote: #26251f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --panel: #1f1f1c; --ink: #ecebe6; --muted: #a09e97; --line: #34332f;
+    --you: #3a6ea5; --you-ink: #ffffff; --accent: #e08a5f; --quote: #26251f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.5 Georgia, "Iowan Old Style", "Times New Roman", serif;
+    display: flex; justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 720px; padding: 24px 16px; display: flex; flex-direction: column; min-height: 100%; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; font-weight: 600; letter-spacing: -0.01em; }
+  header p { margin: 0 0 8px; color: var(--muted); }
+  .note {
+    font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted);
+    border-left: 3px solid var(--accent); padding: 6px 10px; margin: 8px 0 16px; background: var(--panel);
+  }
+  .note a { color: inherit; }
+  #log { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 0 16px; }
+  .msg { max-width: 88%; }
+  .you {
+    align-self: flex-end; background: var(--you); color: var(--you-ink);
+    padding: 8px 12px; border-radius: 14px 14px 4px 14px;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere;
+  }
+  .bot { align-self: flex-start; }
+  .bot blockquote {
+    margin: 0; padding: 10px 14px; background: var(--quote); border-radius: 4px 14px 14px 14px;
+    font-size: 1.05rem; overflow-wrap: anywhere;
+  }
+  .bot blockquote::before { content: "\201C"; color: var(--accent); font-size: 1.4em; line-height: 0; margin-right: 2px; vertical-align: -0.25em; }
+  .bot blockquote::after { content: "\201D"; color: var(--accent); font-size: 1.4em; line-height: 0; margin-left: 2px; vertical-align: -0.25em; }
+  .src { font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); margin: 4px 0 0 4px; }
+  .sys { align-self: center; font: 13px system-ui, sans-serif; color: var(--muted); font-style: italic; text-align: center; }
+  form { display: flex; gap: 8px; position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 4px; }
+  input[type=text] {
+    flex: 1; min-width: 0; font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink);
+  }
+  input[type=text]:focus { outline: 2px solid var(--you); outline-offset: 0; }
+  button {
+    font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+  }
+  button.primary { background: var(--you); color: var(--you-ink); border-color: var(--you); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  #status { font: 13px system-ui, sans-serif; color: var(--muted); min-height: 1.4em; }
+  footer { font: 12px/1.5 system-ui, sans-serif; color: var(--muted); margin-top: 10px; }
+  footer a { color: inherit; }
+  .back { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); display: inline-block; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/projects/">← Projects</a>
+    <h1>Real Responses Bot</h1>
+    <p>Ask about data centers. Every reply is something a person actually said at a local government meeting in the US. Nothing is generated.</p>
+  </header>
+  <div class="note">
+    Quotes come from YouTube auto-captions of public meetings, with punctuation added by a computer, so they may contain transcription errors. Names of speakers are left out; each quote shows the town and meeting date.
+  </div>
+  <div id="status">Loading quotes…</div>
+  <div id="log" aria-live="polite"></div>
+  <form id="f">
+    <input id="q" type="text" placeholder="Say something about data centers…" autocomplete="off" disabled>
+    <button id="send" class="primary" type="submit" disabled>Send</button>
+  </form>
+  <div class="row">
+    <button id="more" type="button" disabled>More of that quote</button>
+    <button id="new" type="button" disabled>New conversation</button>
+  </div>
+  <footer>
+    Source: <a href="https://doi.org/10.7910/DVN/NJTBEM">LocalView Public Meetings Database</a> (Barari, Simko and Reece, 2023; CC0), 2024–2026 meetings that mention data centers. A sample of 10,000 statements is searched by meaning in your browser with the multi-qa-MiniLM-L6-cos-v1 model.
+  </footer>
+</div>
+
+<script type="module">
+const DATA_URL = "quotes.json";
+const EMB_URL = "emb.bin";
+const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+
+const STOP = new Set(`a an the and or but if so of to in on at by for with from as is are was were be been being am i me my
+we our us you your he she they them their it its this that these those there here what which who whom how why when
+where not no do does did done have has had will would can could should shall may might must just about into than
+then too very really also all any some more most other such only own same up down out over again further once uh um
+like know think going get got go yeah okay ok well thing things lot that's it's i'm we're you're they're there's
+what's he's she's let's don't`.split(/\s+/));
+
+const $ = (id) => document.getElementById(id);
+const words = (s) => (s.toLowerCase().match(/[a-z0-9']+/g) || []);
+const content = (s) => new Set(words(s).filter((w) => !STOP.has(w)));
+
+let D, EMB, DIM, N, anchorWords, embed;
+let shown, prevQ, last;
+
+function reset() { shown = new Set(); prevQ = null; last = null; }
+
+function nWords(i) { return D.sentences[i].split(/\s+/).length; }
+
+function fmtDate(iso) {
+  if (!iso) return "date unknown";
+  const d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function add(cls, html) {
+  const el = document.createElement("div");
+  el.className = "msg " + cls;
+  el.innerHTML = html;
+  $("log").appendChild(el);
+  el.scrollIntoView({ block: "end", behavior: "smooth" });
+  return el;
+}
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function sayQuote(lo, hi, placeIx) {
+  const [place, date] = D.places[placeIx];
+  const text = D.sentences.slice(lo, hi + 1).join(" ");
+  add("bot", `<blockquote>${esc(text)}</blockquote><div class="src">— ${esc(place)} · ${fmtDate(date)}</div>`);
+}
+
+async function queryVec(msg) {
+  const out = await embed(msg, { pooling: "mean", normalize: true });
+  let q = Float32Array.from(out.data);
+  if (prevQ) {
+    let n = 0;
+    for (let k = 0; k < DIM; k++) { q[k] += 0.35 * prevQ[k]; n += q[k] * q[k]; }
+    n = Math.sqrt(n);
+    for (let k = 0; k < DIM; k++) q[k] /= n;
+  }
+  return q;
+}
+
+function reply(q, msg) {
+  const mw = content(msg);
+  const scored = [];
+  for (let a = 0; a < N; a++) {
+    const sid = D.anchors[a][1];
+    if (shown.has(sid)) continue;
+    let dot = 0;
+    const off = a * DIM;
+    for (let k = 0; k < DIM; k++) dot += EMB[off + k] * q[k];
+    dot *= D.scales[a];
+    const sw = anchorWords[a];
+    let common = 0;
+    for (const w of sw) if (mw.has(w)) common++;
+    if (mw.size && sw.size && common / sw.size >= 0.5) continue; // mostly echoes your words
+    const bonus = mw.size ? 0.05 * common / mw.size : 0;
+    scored.push([dot + bonus, a]);
+  }
+  if (!scored.length) return null;
+  scored.sort((x, y) => y[0] - x[0]);
+  const best = scored.slice(0, 5);
+  const w = best.map(([s]) => Math.exp(20 * (s - best[0][0])));
+  let r = Math.random() * w.reduce((x, y) => x + y, 0), pick = best[0][1];
+  for (let j = 0; j < best.length; j++) { r -= w[j]; if (r <= 0) { pick = best[j][1]; break; } }
+
+  const [wlo, sid, whi, placeIx] = D.anchors[pick];
+  const target = Math.min(150, Math.max(12, 3 * msg.split(/\s+/).length));
+  let lo = sid, hi = sid, total = nWords(sid);
+  while (total < target) { // grow forward first, then back, inside the kept window
+    if (hi + 1 <= whi && !shown.has(hi + 1)) { hi++; total += nWords(hi); }
+    else if (lo - 1 >= wlo && !shown.has(lo - 1)) { lo--; total += nWords(lo); }
+    else break;
+  }
+  return { lo, hi, pick, placeIx };
+}
+
+function finish(lo, hi, pick, placeIx, q) {
+  for (let i = lo; i <= hi; i++) shown.add(i);
+  last = { hi, pick, placeIx };
+  prevQ = q;
+}
+
+async function onSend(e) {
+  e.preventDefault();
+  const msg = $("q").value.trim();
+  if (!msg) return;
+  $("q").value = "";
+  add("you", esc(msg));
+  const low = msg.toLowerCase();
+  if (low === "new") return onNew();
+  if (low === "more") return onMore();
+  setBusy(true);
+  try {
+    const q = await queryVec(msg);
+    const r = reply(q, msg);
+    if (!r) add("sys", "I've run out of new quotes on that. Try a new conversation.");
+    else { sayQuote(r.lo, r.hi, r.placeIx); finish(r.lo, r.hi, r.pick, r.placeIx, q); }
+  } catch (err) {
+    add("sys", "Something went wrong: " + esc(String(err.message || err)));
+  }
+  setBusy(false);
+}
+
+function onMore() {
+  if (!last) { add("sys", "Nothing to continue yet."); return; }
+  const [, , whi] = D.anchors[last.pick];
+  let lo = last.hi + 1, hi = lo, total = 0;
+  if (lo > whi || shown.has(lo)) { add("sys", "That's all I kept of that quote."); return; }
+  total = nWords(lo);
+  while (total < 40 && hi + 1 <= whi && !shown.has(hi + 1)) { hi++; total += nWords(hi); }
+  sayQuote(lo, hi, last.placeIx);
+  finish(lo, hi, last.pick, last.placeIx, prevQ);
+}
+
+function onNew() { reset(); $("log").innerHTML = ""; add("sys", "Fresh start."); $("q").focus(); }
+
+function setBusy(b) {
+  for (const id of ["q", "send", "more", "new"]) $(id).disabled = b;
+  if (!b) $("q").focus();
+}
+
+async function init() {
+  try {
+    const [dj, eb] = await Promise.all([
+      fetch(DATA_URL).then((r) => { if (!r.ok) throw new Error("quotes.json " + r.status); return r.json(); }),
+      fetch(EMB_URL).then((r) => { if (!r.ok) throw new Error("emb.bin " + r.status); return r.arrayBuffer(); }),
+    ]);
+    D = dj; DIM = D.dim; N = D.anchors.length; EMB = new Int8Array(eb);
+    anchorWords = D.anchors.map((a) => content(D.sentences[a[1]]));
+    $("status").textContent = "Loading the meaning model (about 23 MB the first time)…";
+    const T = await import(TRANSFORMERS_URL);
+    T.env.allowLocalModels = false;
+    embed = await T.pipeline("feature-extraction", D.model, { quantized: true });
+    reset();
+    $("status").textContent = `${N.toLocaleString()} real statements ready.`;
+    setBusy(false);
+  } catch (err) {
+    $("status").textContent = "Could not load: " + (err.message || err);
+  }
+}
+$("f").addEventListener("submit", onSend);
+$("more").addEventListener("click", onMore);
+$("new").addEventListener("click", onNew);
+init();
+</script>
+</body>
+</html>
