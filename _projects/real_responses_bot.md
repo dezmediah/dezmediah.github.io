@@ -17,4 +17,6 @@ The Real Responses Bot answers every message with something a person actually sa
 
 **Notes.** The quotes come from automatic captions, so they may contain transcription errors. Speakers' names are left out. The web version searches a sample of 10,000 statements from about 5,700 meeting passages.
 
+**Energy use.** Building this bot took an estimated 0.07–1.1 kWh of electricity, about 5 to 75 phone charges, and roughly 0.1–4 liters of water. Most of that came from the AI coding assistant (Claude) I used to build it, and the rest from my laptop. Early prototyping is not counted. When you ask the bot something, a small model runs on your own device, so each question uses very little energy. These figures are rough estimates, since AI companies do not publish per-message energy or water use.
+
 This is one of several small chatbot experiments trained only on the language of a specific set of texts.
