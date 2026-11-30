@@ -17,6 +17,12 @@ The Real Responses Bot answers every message with something a person actually sa
 
 **Notes.** The quotes come from automatic captions, so they may contain transcription errors. Speakers' names are left out. The web version searches a sample of 10,000 statements from about 5,700 meeting passages.
 
-**Energy use.** Building this bot took an estimated 0.07–1.1 kWh of electricity, about 5 to 75 phone charges, and roughly 0.1–4 liters of water. Most of that came from the AI coding assistant (Claude) I used to build it, and the rest from my laptop. Early prototyping is not counted. When you ask the bot something, a small model runs on your own device, so each question uses very little energy. These figures are rough estimates, since AI companies do not publish per-message energy or water use.
+**Energy and water use.** Building this bot took an estimated 0.15–2.2 kWh of electricity (about 10 to 150 phone charges) and 0.6–9 liters of water. Early prototyping is not counted. Almost all of it came from the AI coding assistant (Claude) I used to build it, which is the hardest part to pin down because AI companies do not publish per-message figures. All numbers below are estimates.
+
+- *AI assistant:* about 55 working turns. Each turn re-reads a long conversation, and [Epoch AI (2025)](https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use) estimates about 2.5 Wh for a chatbot reply to a 10,000-token input and almost 40 Wh for a 100,000-token input. Using 2.5–40 Wh per turn gives 0.14–2.2 kWh.
+- *My laptop:* about 26 minutes of processing (adding punctuation and computing sentence meanings), at an assumed 40–60 W, gives 16–26 Wh.
+- *Water:* [Li et al., "Making AI Less Thirsty" (2025)](https://arxiv.org/abs/2304.03271) give U.S. averages of 0.55 L/kWh for data center cooling, a PUE of 1.17, and 3.14 L/kWh for generating the electricity. That works out to about 4.2 L for each kWh used in a data center, and 3.1 L/kWh for my laptop.
+
+When you ask the bot something, a small model runs on your own device, so each question uses very little energy.
 
 This is one of several small chatbot experiments trained only on the language of a specific set of texts.
