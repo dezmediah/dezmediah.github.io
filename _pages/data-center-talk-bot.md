@@ -1,17 +1,12 @@
 ---
 layout: page
-title: Tiny Chatbots
-description: chatbots built on culturally specific datasets
-permalink: /projects/real-responses-bot/
-img: assets/img/real_responses_bot.jpg
-importance: 3
-category: creative
-giscus_comments: false
+title: Data Center Talk Bot
+description: a chatbot that only speaks in real public comments about data centers
+permalink: /projects/data-center-talk-bot/
+nav: false
 ---
 
-I have been exploring building chatbots on culturally specific datasets, as a way to interact with archives. See below for my experiments so far.
-
-## Data Center Talk Bot
+<p><a href="/projects/tiny-chatbots/">← Tiny Chatbots</a></p>
 
 <p><a class="btn btn-primary" href="/real-responses/">Try the bot</a></p>
 
