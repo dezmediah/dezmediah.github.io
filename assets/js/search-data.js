@@ -461,6 +461,11 @@ ninja.data = [{
           description: "funded by AIAI",
           section: "Projects",handler: () => {
               window.location.href = "/projects/datacenters-environment-art/";
+            },},{id: "projects-real-responses-bot",
+          title: 'Real Responses Bot',
+          description: "a chatbot that only speaks in real public comments about data centers",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/real-responses-bot/";
             },},{
         id: 'social-bluesky',
         title: 'Bluesky',
