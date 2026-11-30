@@ -465,7 +465,7 @@ ninja.data = [{
           title: 'Tiny Chatbots',
           description: "chatbots built on culturally specific datasets",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/real-responses-bot/";
+              window.location.href = "/projects/tiny-chatbots/";
             },},{
         id: 'social-bluesky',
         title: 'Bluesky',
