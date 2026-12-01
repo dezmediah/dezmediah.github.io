@@ -460,7 +460,7 @@ ninja.data = [{
           title: 'BotCraft',
           description: "chatbots built on culturally specific datasets",
           section: "Projects",handler: () => {
-              window.location.href = "/projects/botcraft/";
+              window.location.href = "/botcraft/";
             },},{id: "projects-communicating-ai-s-water-impact-through-public-textile-art",
           title: 'Communicating AI’s Water Impact through Public Textile Art',
           description: "funded by AIAI",
