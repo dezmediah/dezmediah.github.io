@@ -1,0 +1,52 @@
+slot,word_or_phrase,count_in_river_articles,count_in_random_articles,river_articles_using_it,log_likelihood_keyness
+above,watershed,476,8,160,968
+above,catchment,133,6,84,247
+above,tributary,702,8,521,1458
+above,reservoir,151,47,78,152
+above,dam,368,16,118,687
+above,drainage basin,106,1,98,222
+above,source,370,51,224,542
+above,township,197,59,44,203
+easter_egg,salmon,137,4,41,267
+trans,drains,140,2,114,287
+trans,joins,156,3,122,315
+trans,enters,134,7,98,244
+trans,receives,100,7,83,173
+trans,crosses,103,19,82,136
+trans,empties into,63,1,60,129
+trans,discharges into,43,0,42,94
+trans,passes through,71,4,60,128
+below,mouth,522,25,247,961
+below,confluence,320,1,195,689
+below,basin,511,23,270,949
+below,channel,157,35,64,190
+below,estuary,84,6,39,145
+below,bank,219,65,110,227
+below,weir,48,3,17,85
+below,floodplain,24,0,18,53
+intrans,flows,1238,22,676,2510
+intrans,rises,211,3,191,433
+intrans,originates,114,2,98,231
+intrans,meanders,26,0,18,57
+intrans,floods,65,1,44,133
+intrans,freezes,18,0,18,39
+intrans,empties,72,1,69,148
+imper,dammed,25,0,24,55
+imper,diverted,47,0,30,103
+imper,drain,60,4,24,105
+imper,crosses,103,19,82,136
+imper,survey,44,16,37,40
+imper,designated,81,50,58,44
+imper,navigable,63,6,39,102
+imper,protected,47,19,36,39
+texture,left,320,230,180,141
+texture,right,339,149,186,264
+adj,navigable,63,6,39,102
+adj,hydroelectric,92,1,36,191
+adj,perennial,29,5,27,39
+adj,unnamed,63,9,27,91
+adj,tidal,59,4,27,103
+adj,polluted,27,0,20,59
+adj,upper,292,58,163,373
+adj,lower,306,77,161,349
+adj,scenic,49,3,24,87

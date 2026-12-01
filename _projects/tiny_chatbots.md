@@ -14,3 +14,4 @@ I have been exploring building chatbots on culturally specific datasets, as a wa
 ## Experiments
 
 - **[Data Center Talk Bot](/projects/data-center-talk-bot/)**: a chatbot that only answers with real things people said about data centers at local government meetings. [Try the bot](/real-responses/).
+- **[Tributary Gorge](/projects/tributary-gorge/)**: a never-ending poem that remixes Nick Montfort's "Taroko Gorge" using the words Wikipedia uses most for rivers. [Read the poem](/tributary-gorge/).

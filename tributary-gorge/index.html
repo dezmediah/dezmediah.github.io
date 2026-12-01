@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+
+Tributary Gorge
+A remix of Nick Montfort's "Taroko Gorge" (2009), with every word list
+replaced by vocabulary that is statistically characteristic of English
+Wikipedia articles about rivers.
+
+Remix: Dez Miller, 2026.
+Word source: 994 random English Wikipedia articles that use {{Infobox river}},
+compared against 1,000 random English Wikipedia articles (log-likelihood
+keyness). Wikipedia text is CC BY-SA 4.0; see vocabulary.csv for counts.
+
+Original program and license, as required:
+
+Nick Montfort
+ Original Python program:
+ 8 January 2009, Taroko Gorge National Park, Taiwan and Eva Air Flight 28
+
+Copyright (c) 2009 Nick Montfort , nickm.com
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+-->
+<title>Tributary Gorge</title>
+<style>
+body {
+ background: #1d3446;
+ color: #cfe0e8;
+ margin: 0 24pt;
+ font-family: Optima, Candara, "Segoe UI", sans-serif;
+ font-size: 13pt;
+}
+#main div { min-height: 16pt; }
+#credit { float: right; margin-top: 12px; color: #7fa8bd; text-align: right; line-height: 16pt; }
+#credit a { color: #9cc3d6; text-decoration: none; }
+#credit a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+ body { margin: 0 16px; font-size: 12pt; }
+ #credit { float: none; margin: 12px 0 8px; text-align: left; }
+}
+</style>
+<script>
+var t=0;
+var n=0;
+var paths=0;
+// [singular, plural]
+var above=[['watershed','watersheds'],['catchment','catchments'],['tributary','tributaries'],['reservoir','reservoirs'],['dam','dams'],['drainage basin','drainage basins'],['the source','the sources'],['township','townships']];
+var below=[['mouth','mouths'],['confluence','confluences'],['basin','basins'],['channel','channels'],['estuary','estuaries'],['bank','banks'],['weir','weirs'],['floodplain','floodplains']];
+// [plural subject form, singular subject form]
+var trans=[['drain','drains'],['join','joins'],['enter','enters'],['receive','receives'],['cross','crosses'],['empty into','empties into'],['discharge into','discharges into'],['pass through','passes through']];
+var imper='dam,divert,drain,cross,survey,designate,navigate,protect'.split(',');
+var intrans='flow,rise,originate,meander,flood,freeze,empty'.split(',');
+var texture='left,right'.split(',');
+function rand_range(max) {
+ return Math.floor(Math.random()*(max+1));
+}
+function choose(array) {
+ return array[rand_range(array.length-1)];
+}
+function path() {
+ var p=rand_range(1); // 0: singular subject, 1: plural subject
+ var a=choose(above);
+ var words;
+ if ((a[0]=='watershed')&&(rand_range(3)==1)) {
+  words='salmon '+choose(trans)[0];
+ } else {
+  words=a[p]+' '+choose(trans)[p===0?1:0];
+ }
+ words+=' the '+choose(below)[rand_range(1)]+'.';
+ return words;
+}
+function site() {
+ var words='';
+ if (rand_range(2)==1) {
+  words+=choose(above)[1];
+ } else {
+  words+=choose(below)[1];
+ }
+ words+=' '+choose(intrans)+'.';
+ return words;
+}
+function cave() {
+ var adjs=('navigable,'+choose(texture)+',hydroelectric,perennial,unnamed,tidal,polluted,upper,lower,scenic').split(',');
+ var target=1+rand_range(3);
+ while (adjs.length>target) {
+  adjs.splice(rand_range(adjs.length),1);
+ }
+ var words='  '+choose(imper)+' the '+adjs.join(' ')+' —';
+ return words;
+}
+function do_line() {
+ var main=document.getElementById('main');
+ var text;
+ if (t<=25) {
+  t+=1;
+ } else {
+  main.removeChild(main.firstChild);
+ }
+ if (n===0) {
+  text=' ';
+ } else if (n==1) {
+  paths=2+rand_range(2);
+  text=path();
+ } else if (n<paths) {
+  text=site();
+ } else if (n==paths) {
+  text=path();
+ } else if (n==paths+1) {
+  text=' ';
+ } else if (n==paths+2) {
+  text=cave();
+ } else {
+  text=' ';
+  n=0;
+ }
+ n+=1;
+ text=text.substring(0,1).toUpperCase()+text.substring(1,text.length);
+ var last=document.createElement('div');
+ last.appendChild(document.createTextNode(text));
+ main.appendChild(last);
+}
+function poem() {
+ setInterval(do_line, 1200);
+}
+</script>
+</head>
+<body onload="poem()">
+<div id="credit">
+<div>Tributary Gorge</div>
+<div>after <a href="https://nickm.com/taroko_gorge/">Taroko Gorge</a>, Nick Montfort</div>
+<div>words from English <a href="https://en.wikipedia.org/wiki/Category:Rivers">Wikipedia river articles</a></div>
+<div><a href="/projects/tributary-gorge/">about</a></div>
+</div>
+<div id="main"></div>
+</body>
+</html>
