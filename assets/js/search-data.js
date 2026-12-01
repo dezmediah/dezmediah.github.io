@@ -456,16 +456,16 @@ ninja.data = [{
           description: "My dissertation, completed April 2026.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_project/";
+            },},{id: "projects-botcraft",
+          title: 'BotCraft',
+          description: "chatbots built on culturally specific datasets",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/botcraft/";
             },},{id: "projects-communicating-ai-s-water-impact-through-public-textile-art",
           title: 'Communicating AI’s Water Impact through Public Textile Art',
           description: "funded by AIAI",
           section: "Projects",handler: () => {
               window.location.href = "/projects/datacenters-environment-art/";
-            },},{id: "projects-tiny-chatbots",
-          title: 'Tiny Chatbots',
-          description: "chatbots built on culturally specific datasets",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/tiny-chatbots/";
             },},{
         id: 'social-bluesky',
         title: 'Bluesky',
