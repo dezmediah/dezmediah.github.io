@@ -2,7 +2,7 @@
 layout: page
 title: BotCraft
 description: chatbots built on culturally specific datasets
-permalink: /projects/botcraft/
+permalink: /botcraft/
 img: assets/img/real_responses_bot.jpg
 importance: 3
 category: creative

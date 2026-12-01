@@ -6,7 +6,7 @@ permalink: /projects/data-center-talk-bot/
 nav: false
 ---
 
-<p><a href="/projects/botcraft/">← BotCraft</a></p>
+<p><a href="/botcraft/">← BotCraft</a></p>
 
 <p><a class="btn btn-primary" href="/real-responses/">Try the bot</a></p>
 
