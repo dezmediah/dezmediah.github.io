@@ -6,7 +6,7 @@ permalink: /projects/tributary-gorge/
 nav: false
 ---
 
-<p><a href="/projects/tiny-chatbots/">← Tiny Chatbots</a></p>
+<p><a href="/projects/botcraft/">← BotCraft</a></p>
 
 <p><a class="btn btn-primary" href="/tributary-gorge/">Read the poem</a></p>
 

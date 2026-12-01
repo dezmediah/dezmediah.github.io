@@ -6,7 +6,7 @@ permalink: /projects/stop-cop-city-bot/
 nav: false
 ---
 
-<p><a href="/projects/tiny-chatbots/">← Tiny Chatbots</a></p>
+<p><a href="/projects/botcraft/">← BotCraft</a></p>
 
 In 2023, hundreds of people spoke at the Atlanta City Council's public comment against the Atlanta Public Safety Training Center, known as "Cop City." This bot learned to speak from those comments. It argues their positions in its own words, but it never quotes anyone. It runs only on my own computer, and the bot and its training data are not published, to protect the people who spoke.
 
