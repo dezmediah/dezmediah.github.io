@@ -3,11 +3,13 @@ layout: page
 title: BotCraft
 description: chatbots built on culturally specific datasets
 permalink: /botcraft/
-img: assets/img/real_responses_bot.jpg
+img: assets/img/tributary_gorge_poem.jpg
 importance: 3
 category: creative
 giscus_comments: false
 ---
+
+{% include figure.liquid loading="eager" path="assets/img/tributary_gorge_poem.jpg" class="img-fluid rounded" alt="Two columns of white text on a dark blue background from the Tributary Gorge poem, with lines such as Wagtails occur in the liter, Creeks navigate the fishes, and Water enters the century." %}
 
 I have been exploring building chatbots on culturally specific datasets, as a way to interact with archives. See below for my experiments so far.
 
